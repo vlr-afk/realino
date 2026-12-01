@@ -7,10 +7,18 @@ h1 { font-size: 24px; letter-spacing: -0.01em; }
 .lessons {
   display: flex;
   flex-direction: column;
+  gap: 10px;
   /* TODO: gap, чтобы карточки не слипались (≥10px) */
 }
 
 .lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 5px solid var(--subject-color);
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, #f2eee1 0%, #f2e1f2 45%, #FFFFFF 100% );
   /* TODO по README:
      - display: flex; align-items: center; gap: 14px;
      - border-left: 5px solid var(--subject-color);
@@ -20,6 +28,12 @@ h1 { font-size: 24px; letter-spacing: -0.01em; }
 }
 
 .lesson-num {
+  width: 40;
+  height: 40;
+  border-radius: 10px;
+  border: 1 px solid #E3E6EB;
+  color: var(--subject-color);
+  font-weight: 700;
   /* TODO: 40×40, border-radius 10px, белый фон, border 1px solid #E3E6EB,
      color: var(--subject-color); font-weight: 700; центрирование через flex */
 }
