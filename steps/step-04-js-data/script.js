@@ -11,7 +11,18 @@ function renderDay(dayIndex) {
     app.innerHTML ='<div class ="empty">Пар нет</div>;
   } else{
     
-  
+    var cards = day.lessons.map(function (l) {
+  var room = l.room === null ? 'Дистант' : 'ауд. ' + l.room;
+  return '<div class="lesson-card">' +
+    '<span class="lesson-num">' + l.badge + '</span>' +
+    '<div><div class="lesson-subject">' + l.subject + '</div>' +
+    '<div class="lesson-meta">' + l.start + '–' + l.end + ' · ' + l.teacher + ' · ' + room + '</div></div>' +
+    '</div>';
+}).join('');
+
+app.innerHTML = '<h2 class = "day-title">' + day.weekday + '</h2>' + cards;
+  }   
+renderDay(0);    
   // TODO 1: возьми день из SCHEDULE.days[dayIndex]
   // TODO 2: если дня нет или lessons пуст → «Пар нет» в #app, выход
   // TODO 3: собери HTML карточек (.lesson-card, .lesson-num = badge; room null → «Дистант»)
