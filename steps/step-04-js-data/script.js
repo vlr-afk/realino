@@ -4,6 +4,14 @@
  * Подсказки с готовыми кусками кода — в README, раздел «Подсказки». */
 
 function renderDay(dayIndex) {
+  var day = window.SHEDULE.days[dayIndex];
+  var app = document.getElementById('app');
+
+  if(!day || !day.lessons || !day.lessons.length === 0){
+    app.innerHTML ='<div class ="empty">Пар нет</div>;
+  } else{
+    
+  
   // TODO 1: возьми день из SCHEDULE.days[dayIndex]
   // TODO 2: если дня нет или lessons пуст → «Пар нет» в #app, выход
   // TODO 3: собери HTML карточек (.lesson-card, .lesson-num = badge; room null → «Дистант»)
