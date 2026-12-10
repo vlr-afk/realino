@@ -8,7 +8,7 @@ function renderDay(dayIndex) {
   var app = document.getElementById('app');
 
   if(!day ||!day.lessons||day.lessons.length === 0){
-    app.innerHTML ='<div class ="empty">Пар нет</div>;
+    app.innerHTML ='<div class ="empty">Пар нет</div>';
       return;
   } 
     
