@@ -9,7 +9,8 @@ function renderDay(dayIndex) {
 
   if(!day ||!day.lessons||day.lessons.length === 0){
     app.innerHTML ='<div class ="empty">Пар нет</div>;
-  } else{
+      return;
+  } 
     
     var cards = day.lessons.map(function (l) {
   var room = l.roomText === null ? 'Дистант' : 'ауд. ' + l.room;
@@ -21,13 +22,13 @@ function renderDay(dayIndex) {
 }).join('');
 
 app.innerHTML = '<h2 class = "day-title">' + day.weekday + '</h2>' + cards;
-  }   
+  }
+}
 renderDay(0);    
   // TODO 1: возьми день из SCHEDULE.days[dayIndex]
   // TODO 2: если дня нет или lessons пуст → «Пар нет» в #app, выход
   // TODO 3: собери HTML карточек (.lesson-card, .lesson-num = badge; room null → «Дистант»)
   // TODO 4: вставь заголовок дня (weekday) + карточки в #app через innerHTML
-}
 
 // TODO 5: при открытии страницы покажи понедельник
 // renderDay(0);
