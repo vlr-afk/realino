@@ -4,7 +4,7 @@
  * Подсказки с готовыми кусками кода — в README, раздел «Подсказки». */
 
 function renderDay(dayIndex) {
-  var day = window.SHEDULE.days[dayIndex];
+  var day = window.SCHEDULE.days[dayIndex];
   var app = document.getElementById('app');
 
   if(!day ||!day.lessons||day.lessons.length === 0){
