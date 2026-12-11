@@ -8,7 +8,7 @@ function renderDay(dayIndex) {
   } 
     
     var cards = day.lessons.map(function (l) {
-  var room = l.roomText === null ? 'Дистант' : 'ауд. ' + l.room;
+  var roomText = l.room === null ? 'Дистант' : 'ауд. ' + l.room;
   return '<div class="lesson-card">' +
     '<span class="lesson-num">' + l.badge + '</span>' +
     '<div><div class="lesson-subject">' + l.subject + '</div>' +
@@ -18,5 +18,4 @@ function renderDay(dayIndex) {
 
 app.innerHTML = '<h2 class = "day-title">' + day.weekday + '</h2>' + cards;
   }
-}
 renderDay(0);    
