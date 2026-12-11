@@ -1,6 +1,3 @@
-var FAV_KEY = 'kitis-de:fav';
-var GROUP = 'ИСр24-1';
-
 function renderDay(dayIndex) {
   var day = window.SCHEDULE.days[dayIndex];
   var app = document.getElementById('app');
@@ -24,25 +21,22 @@ function renderDay(dayIndex) {
 }
 
 var FAV_KEY = 'kitis-de-fav';
-var GROUP = 'ИСр24-1';
+var GROUP = 'ИОр24-1';
 
 function selectDay(i) {
-
   document.querySelectorAll('.day-btn').forEach(function (btn) {
     btn.classList.remove('active');
   });
-
   var targetBtn = document.querySelector('.day-btn[data-day="' + i + '"]');
   if (targetBtn) {
     targetBtn.classList.add('active');
   }
-
   renderDay(i);
 }
 
 document.querySelectorAll('.day-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
-    var day = Number(btn.dataset.day); 
+    var day = Number(btn.dataset.day);
     selectDay(day);
   });
 });
@@ -52,14 +46,16 @@ var favBtn = document.getElementById('fav-btn');
 function updateFavButton() {
   var isFav = localStorage.getItem(FAV_KEY) === GROUP;
   if (favBtn) {
-    favBtn.setAttribute('aria-pressed', String(isFav));
+
+    favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
     favBtn.textContent = isFav ? 'В избранном' : 'Не в избранном';
   }
 }
 
 if (favBtn) {
   favBtn.addEventListener('click', function () {
-    if (localStorage.getItem(FAV_KEY) === GROUP) {
+    var isFav = localStorage.getItem(FAV_KEY) === GROUP;
+    if (isFav) {
       localStorage.removeItem(FAV_KEY);
     } else {
       localStorage.setItem(FAV_KEY, GROUP);
@@ -81,7 +77,7 @@ function getNow() {
 
 function findDayIndex(now) {
   var y = now.getFullYear();
-  var m = now.getMonth();   
+  var m = now.getMonth();
   var d = now.getDate();
 
   for (var i = 0; i < window.SCHEDULE.days.length; i++) {
@@ -96,14 +92,12 @@ function findDayIndex(now) {
 function tick() {
   var now = getNow();
 
-
   document.querySelectorAll('.lesson-card').forEach(function (card) {
     card.classList.remove('current');
   });
 
   var dayIdx = findDayIndex(now);
   if (dayIdx === null) {
-
     var timerEl = document.getElementById('timer');
     if (timerEl) timerEl.textContent = '';
     return;
@@ -111,9 +105,10 @@ function tick() {
 
   var day = window.SCHEDULE.days[dayIdx];
   var currentMinutes = now.getHours() * 60 + now.getMinutes();
+  var currentSeconds = currentMinutes * 60 + now.getSeconds();
 
   var activeCard = null;
-  var minToNext = Infinity; 
+  var endMinutes = null;
 
   if (day.lessons) {
     for (var i = 0; i < day.lessons.length; i++) {
@@ -126,16 +121,10 @@ function tick() {
       var endMin = eh * 60 + em;
 
       if (currentMinutes >= startMin && currentMinutes < endMin) {
-        // Пара идёт сейчас
         var cards = document.querySelectorAll('.lesson-card');
-        if (cards[i]) {
-          activeCard = cards[i];
-        }
+        if (cards[i]) activeCard = cards[i];
+        endMinutes = endMin; 
         break;
-      }
-
-      if (startMin > currentMinutes && (startMin - currentMinutes) < minToNext) {
-        minToNext = startMin - currentMinutes;
       }
     }
   }
@@ -146,8 +135,11 @@ function tick() {
 
   var timerEl = document.getElementById('timer');
   if (timerEl) {
-    if (minToNext < Infinity) {
-      timerEl.textContent = 'До начала пары: ' + minToNext + ' мин';
+    if (endMinutes !== null) {
+      var endSeconds = endMinutes * 60;
+      var remainingSeconds = endSeconds - currentSeconds;
+      var N = Math.ceil(remainingSeconds / 60);
+      timerEl.textContent = 'До конца пары: ' + N + ' мин';
     } else {
       timerEl.textContent = '';
     }
