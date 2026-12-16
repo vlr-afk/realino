@@ -35,7 +35,6 @@ document.getElementById('phone').addEventListener('input', function () {
   this.value = out;
 });
 
-
 document.getElementById('reg-form').addEventListener('submit', function (e) {
   e.preventDefault();
   clearErrors(this);
@@ -79,7 +78,6 @@ document.getElementById('reg-form').addEventListener('submit', function (e) {
   }
 });
 
-/* TODO 3 · вход: общая ошибка + сессия. */
 document.getElementById('login-form').addEventListener('submit', function (e) {
   e.preventDefault();
   document.getElementById('login-error').textContent = '';
