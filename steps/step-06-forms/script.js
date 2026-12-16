@@ -19,7 +19,7 @@ function saveUsers(list) {
   localStorage.setItem(USERS_KEY, JSON.stringify(list));
 }
 
-var FIO_RE = /^[А-ЯЁа-яё-]+ [А-ЯЁа-яё-]+( А-ЯЁа-яё- ]+ )?$/;
+var FIO_RE = /^[А-ЯЁа-яё-]+ [А-ЯЁа-яё-]+( [А-ЯЁа-яё-]+)?$/;
 var EMAIL_RE = /^[^\s@] +@[^\s@]+\.[^\s@]+$/;
 var PASS_RE = /^(?=.*[A-Za-zA-Яа-яЁё])(?=.*\d).{8,}$/;
 var PHONE_RE = /^\+7(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
@@ -28,9 +28,9 @@ var PHONE_RE = /^\+7(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
  * собери '+7(' + первые3 + ')-' + следующие3 + '-' + следующие2 + '-' + последние2
  * по мере ввода (недостающие куски просто не добавляй). */
 document.getElementById('phone').addEventListener('input', function () {
-  var digits = this .value.replace(/\D/g, '');
+  var digits = this.value.replace(/\D/g, '');
   if (digits[0] === '7' || digits [0] ==='8') digits = digits.slice(1);
-  digits = digits.slace(0,10);
+  digits = digits.slice(0,10);
 
   var out = '+7';
   if (digits.length > 0) out += '(' + digits.slice(0,3);
@@ -79,7 +79,7 @@ document.getElementById('reg-form').addEventListener('submit', function (e) {
   if (ok) {
     users.push({ fio: fio, phone: phone, email: email, password: password });
     saveUsers(users);
-    document.getElementById('reg-success').textContene = 'Готово! Теперь войди';
+    document.getElementById('reg-success').textContent = 'Готово! Теперь войди';
     this.reset();
 });
 
@@ -87,7 +87,7 @@ document.getElementById('login-form').addEventListener('submit', function (e) {
   e.preventDefault();
   document.getElementById('login-error').textContent = '';
 
-  var email = documet.getElementById('login-email').value.trim();
+  var email = document.getElementById('login-email').value.trim();
   var password = document.getElementById('login-password').value;
 
   var users = getUsers();
