@@ -1,7 +1,6 @@
 var USERS_KEY = 'kitis-de:users';
 var SESSION_KEY = 'kitis-de:session';
 
-/* --- готовые помощники --- */
 function showError(name, msg) {
   var el = document.querySelector('[data-error-for="' + name + '"]');
   if (el) el.textContent = msg;
@@ -16,13 +15,12 @@ function saveUsers(list) {
   localStorage.setItem(USERS_KEY, JSON.stringify(list));
 }
 
-/* --- регулярки (разбери их!) --- */
+
 var FIO_RE   = /^[А-ЯЁа-яё-]+ [А-ЯЁа-яё-]+( [А-ЯЁа-яё-]+)?$/;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var PASS_RE  = /^(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}$/;
 var PHONE_RE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
 
-/* TODO 1 · маска телефона (input) */
 document.getElementById('phone').addEventListener('input', function () {
   var digits = this.value.replace(/\D/g, '');
   if (digits[0] === '7' || digits[0] === '8') digits = digits.slice(1);
@@ -37,7 +35,7 @@ document.getElementById('phone').addEventListener('input', function () {
   this.value = out;
 });
 
-/* TODO 2 · регистрация: валидация + хранилище. */
+
 document.getElementById('reg-form').addEventListener('submit', function (e) {
   e.preventDefault();
   clearErrors(this);
