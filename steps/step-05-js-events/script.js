@@ -1,4 +1,3 @@
-
 var FAV_KEY = 'kitis-de:fav';
 var GROUP = 'ИСр24-1';
 
@@ -114,4 +113,3 @@ document.addEventListener('DOMContentLoaded', function() {
   tick();
   setInterval(tick, 1000);
 });
-
