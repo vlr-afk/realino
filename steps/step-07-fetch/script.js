@@ -73,7 +73,7 @@ statusEl.textContent = '';
  }
 }
 
-retryEl.addEvenListener('click', function () { loadSchedule(lastUrl); });
+retryEl.addEventListener('click', function () { loadSchedule(lastUrl); });
 
 loadSchedule(DATA_URL);
 
