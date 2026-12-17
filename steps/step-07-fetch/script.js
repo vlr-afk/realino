@@ -22,7 +22,7 @@ var cards = '';
     cards += '<div class="lesson-card" data-start="' + l.start + '"data-end="' + l.end + '">'+
       '<span class="lesson-num">' + l.badge + '</span>' +
       '<div><div class="lesson-subject' + l.subject + '</div>' +
-      '<div class="lesson-meta">' + l.start + '-' + l.end ' · ' + l.teacher + ' · ' + roomText + '</div><div>' +
+      '<div class="lesson-meta">' + l.start + '-' + l.end + ' · ' + l.teacher + ' · ' + roomText + '</div></div>' +
       '</div>';
   }
 
