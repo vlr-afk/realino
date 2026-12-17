@@ -29,7 +29,7 @@ var cards = '';
   appEl.innerHTML = '<h2 class="day-title">' + day.weekday + '</h2>' + cards;
 }
 
-async fuction loadSchedule(url){
+async function loadSchedule(url){
   lastUrl = url;
 
 
