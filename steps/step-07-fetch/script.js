@@ -50,7 +50,7 @@ var data = await response.json();
 var isEmpty = !data.days || data.days.length === 0;
 if(!isEmpty) {
   var hasLessons = false;
-  for (var i = 0; i < data.day.length; i++) {
+  for (var i = 0; i < data.days.length; i++) {
     if (data.days[i].lessons && data.days[i].lessons.length > 0) {
       hasLessons = true;
       break;
