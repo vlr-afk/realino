@@ -20,7 +20,7 @@ var cards = '';
     var l = day.lessons[j];
     var roomText = l.room ? 'ауд. ' + l.room : 'Дистант';
     cards += '<div class="lesson-card" data-start="' + l.start + '"data-end="' + l.end + '">'+
-      '<span class="lesson-num"> + l.badge + '</span>' +
+      '<span class="lesson-num">' + l.badge + '</span>' +
       '<div><div class="lesson-subject' + l.subject + '</div>' +
       '<div class="lesson-meta">' + l.start + '-' + l.end ' . ' + l.teacher + ' . ' + roomText + '</div><div>' +
       '</div>';
